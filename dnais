@@ -1,0 +1,9 @@
+Composer 本身不能安装 Swoole 的 IDE 助手或代码提示补全功能——它只负责管理 PHP 包依赖，而 IDE 补全是靠 PHPStorm、VS Code 等编辑器识别 phpdoc、stub 文件或扩展的静态分析能力实现的。
+
+为什么 composer require swoole/ide-helper 不起作用
+官方并没有发布名为 swoole/ide-helper 的 Composer 包。Swoole 官方不提供独立的 IDE 补全包，其核心类和方法的类型定义全部内建在 Swoole 扩展的 C 源码中，PHP 解释器运行时才加载，IDE 无法直接解析。
+
+试图执行 composer require swoole/ide-helper 会报错：Package swoole/ide-helper not found
+社区曾有第三方维护的 swow/ide-helper 或旧版 swoole-ide-helper，但已长期未更新，且与 Swoole v5+ 不兼容
+即使装了 stub 包，若未正确配置 IDE 路径或未启用 PHP Language Level 支持，补全仍不会出现
+PHPStorm 中启用 Swoole 补全的实操步骤
